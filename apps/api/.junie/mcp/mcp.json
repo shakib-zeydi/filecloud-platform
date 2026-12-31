@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "C:\\php\\php.exe",
+            "args": [
+                "G:\\Projects\\filecloud-platform\\apps\\api\\artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}
