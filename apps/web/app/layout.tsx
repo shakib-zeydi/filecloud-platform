@@ -1,14 +1,19 @@
-import { Geist, Geist_Mono } from "next/font/google"
+import { Vazirmatn } from "next/font/google"
+
+import NextTopLoader from "nextjs-toploader"
+import { Toaster } from "sonner"
+
+import { cn } from "@/lib/utils"
+
+import { ThemeProvider } from "@/components/theme-provider"
+import QueryProviders from "@/components/query-provider"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
+const vazirMatn = Vazirmatn({
+  subsets: ["arabic"],
+  variable: "--font-vazirmatn",
+  display: "swap",
 })
 
 export default function RootLayout({
@@ -18,12 +23,24 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="fa"
+      dir="rtl"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
+      className={cn("antialiased", vazirMatn.className)}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <QueryProviders>
+            {children}
+            <NextTopLoader showSpinner={true} color="#245c9e" height={3} />
+            <Toaster
+              dir="rtl"
+              richColors={true}
+              closeButton={true}
+              style={{ fontFamily: vazirMatn.style.fontFamily }}
+            />
+          </QueryProviders>
+        </ThemeProvider>
       </body>
     </html>
   )
