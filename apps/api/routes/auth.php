@@ -39,3 +39,4 @@ Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
 
 Route::get('/auth/redirect', [GoogleOAuthController::class, 'redirect']);
 Route::get('/auth/callback', [GoogleOAuthController::class, 'callback']);
+Route::get('/auth/google/callback', [GoogleOAuthController::class, 'callback']);

@@ -7,7 +7,7 @@ use Laravel\Socialite\Two\User as GoogleUser;
 test('a verified google user can sign in', function () {
     Socialite::fake('google', GoogleUser::fake(['email_verified' => true]));
 
-    $this->get('/auth/callback')->assertRedirect('http://localhost:3000/dashboard');
+    $this->get('/auth/google/callback')->assertRedirect('http://localhost:3000/dashboard');
 
     $user = User::where('google_id', '123456789')->firstOrFail();
     $this->assertAuthenticatedAs($user);
