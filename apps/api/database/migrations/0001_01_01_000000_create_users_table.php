@@ -21,6 +21,8 @@ return new class extends Migration
 
             $table->string('password');
 
+            $table->string('google_id')->nullable()->unique();
+
             $table->rememberToken();
 
             $table->unsignedBigInteger('quota_bytes');
