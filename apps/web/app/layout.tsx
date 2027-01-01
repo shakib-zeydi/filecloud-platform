@@ -35,6 +35,7 @@ export default function RootLayout({
             <NextTopLoader showSpinner={true} color="#245c9e" height={3} />
             <Toaster
               dir="rtl"
+              position="top-center"
               richColors={true}
               closeButton={true}
               style={{ fontFamily: vazirMatn.style.fontFamily }}

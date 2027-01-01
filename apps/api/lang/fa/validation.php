@@ -197,6 +197,11 @@ return [
     |
     */
 
-    'attributes' => [],
+    'attributes' => [
+        'name' => 'نام و نام خانوادگی',
+        'email' => 'آدرس ایمیل',
+        'password' => 'رمزعبور',
+        'password_confirmation' => 'تایید رمزعبور',
+    ],
 
 ];

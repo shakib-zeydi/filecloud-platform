@@ -16,6 +16,10 @@ class EmailVerificationNotificationController extends Controller
     public function store(Request $request): JsonResponse|RedirectResponse
     {
         if ($request->user()->hasVerifiedEmail()) {
+            if ($request->expectsJson()) {
+                return ApiResponse::success(message: 'ایمیل شما قبلاً تایید شده است.');
+            }
+
             return redirect()->intended('/dashboard');
         }
 
