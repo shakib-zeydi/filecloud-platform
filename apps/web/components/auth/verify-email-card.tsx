@@ -1,9 +1,9 @@
 "use client"
 
 import { useRouter } from "next/navigation"
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { useMutation, useQuery } from "@tanstack/react-query"
 import axios from "axios"
-import { Cloud, LoaderCircle, MailCheck, RefreshCw, Send } from "lucide-react"
+import { Cloud, LoaderCircle, MailCheck, Send } from "lucide-react"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
@@ -14,12 +14,10 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { authAPI } from "@/services/auth/api"
 import { authMutations, authQueries } from "@/services/auth/queries"
 
 export function VerifyEmailCard() {
   const router = useRouter()
-  const queryClient = useQueryClient()
   const { data: user } = useQuery(authQueries.currentUser())
 
   const resend = useMutation({
@@ -41,27 +39,6 @@ export function VerifyEmailCard() {
         return
       }
       toast.error("ارسال ایمیل انجام نشد. دوباره تلاش کنید.")
-    },
-  })
-
-  const checkVerification = useMutation({
-    mutationFn: authAPI.getCurrentUser,
-    onSuccess: (currentUser) => {
-      queryClient.setQueryData(authQueries.currentUser().queryKey, currentUser)
-      if (currentUser.email_verified_at) {
-        router.replace("/dashboard")
-        router.refresh()
-        return
-      }
-      toast.info("ایمیل شما هنوز تأیید نشده است.")
-    },
-    onError: (error) => {
-      if (axios.isAxiosError(error) && error.response?.status === 401) {
-        router.replace("/login")
-        router.refresh()
-        return
-      }
-      toast.error("بررسی وضعیت ایمیل انجام نشد. دوباره تلاش کنید.")
     },
   })
 
